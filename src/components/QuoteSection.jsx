@@ -20,18 +20,18 @@ export function QuoteSection() {
         backgroundColor: 'color-mix(in oklab, var(--accent) 8%, var(--surface-subtle))',
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Left Animated Paint Roller GIF */}
           <ScrollReveal
             variant="left"
-            className="hidden lg:flex lg:col-span-3 justify-start"
+            className="hidden lg:flex lg:col-span-3 justify-center"
           >
             <img
               src="/images/roller.gif"
               alt=""
               aria-hidden="true"
-              className="gif-blend w-full max-w-[340px] scale-110 h-auto object-contain select-none pointer-events-none"
+              className="gif-blend w-[320px] xl:w-[420px] max-w-none scale-125 h-auto object-contain select-none pointer-events-none"
             />
           </ScrollReveal>
 
@@ -97,13 +97,13 @@ export function QuoteSection() {
           {/* Right Animated Paintbrush GIF */}
           <ScrollReveal
             variant="right"
-            className="hidden lg:flex lg:col-span-3 justify-end"
+            className="hidden lg:flex lg:col-span-3 justify-center"
           >
             <img
               src="/images/brush.gif"
               alt=""
               aria-hidden="true"
-              className="gif-blend w-full max-w-[340px] scale-110 h-auto object-contain select-none pointer-events-none"
+              className="gif-blend w-[320px] xl:w-[420px] max-w-none scale-125 h-auto object-contain select-none pointer-events-none"
             />
           </ScrollReveal>
         </div>

@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { FloatingCallButton } from './components/FloatingCallButton'
 import { HeroMasonry } from './components/HeroMasonry'
+import { PricingSection } from './components/PricingSection'
 import { ProcessSection } from './components/ProcessSection'
 import { ProjectsSection } from './components/ProjectsSection'
 import { QuoteSection } from './components/QuoteSection'
 import { ReviewsSection } from './components/ReviewsSection'
 import { ScrollProgressBar } from './components/ScrollProgressBar'
+import { ServiceAreasSection } from './components/ServiceAreasSection'
 import { ServicesSection } from './components/ServicesSection'
 import { ACCENT_THEMES, DEFAULT_ACCENT } from './data/themes'
 import { Footer } from './layout/Footer'
@@ -76,6 +78,8 @@ export default function App() {
         <ServicesSection onRequestQuote={handleServiceBooking} />
         <ProcessSection />
         <ReviewsSection />
+        <PricingSection />
+        <ServiceAreasSection mode={mode} />
         <QuoteSection />
       </main>
 

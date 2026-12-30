@@ -4,6 +4,8 @@ export const PHONE_HREF = 'tel:+919494613601'
 export const NAV_LINKS = [
   { href: '#services', label: 'Services' },
   { href: '#projects', label: 'Projects' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#areas', label: 'Areas' },
   { href: '#quote', label: 'Contact' },
 ]
 
@@ -293,6 +295,29 @@ export const PROCESS_STEPS = [
     description:
       'Together we review every room under bright light, hand over touch-up paint, and activate your warranty.',
   },
+]
+
+export const SERVICE_AREAS = [
+  { name: 'Gachibowli', zone: 'West', lat: 17.4401, lng: 78.3489 },
+  { name: 'HITEC City', zone: 'West', lat: 17.4435, lng: 78.3772 },
+  { name: 'Kondapur', zone: 'West', lat: 17.4622, lng: 78.3568 },
+  { name: 'Madhapur', zone: 'West', lat: 17.4483, lng: 78.3915 },
+  { name: 'Miyapur', zone: 'West', lat: 17.4969, lng: 78.3614 },
+  { name: 'Kukatpally', zone: 'West', lat: 17.4948, lng: 78.3996 },
+  { name: 'KPHB Colony', zone: 'West', lat: 17.4849, lng: 78.3894 },
+  { name: 'Chanda Nagar', zone: 'West', lat: 17.4942, lng: 78.3275 },
+  { name: 'Banjara Hills', zone: 'Central', lat: 17.4156, lng: 78.4347 },
+  { name: 'Jubilee Hills', zone: 'Central', lat: 17.4326, lng: 78.4071 },
+  { name: 'Begumpet', zone: 'Central', lat: 17.4447, lng: 78.4664 },
+  { name: 'Ameerpet', zone: 'Central', lat: 17.4375, lng: 78.4482 },
+  { name: 'Secunderabad', zone: 'Central', lat: 17.4399, lng: 78.4983 },
+  { name: 'Somajiguda', zone: 'Central', lat: 17.4239, lng: 78.4596 },
+  { name: 'Suchitra', zone: 'East & North', lat: 17.4964, lng: 78.4772 },
+  { name: 'Kompally', zone: 'East & North', lat: 17.5378, lng: 78.4867 },
+  { name: 'Pragati Nagar', zone: 'East & North', lat: 17.5159, lng: 78.3945 },
+  { name: 'Uppal', zone: 'East & North', lat: 17.3984, lng: 78.5583 },
+  { name: 'LB Nagar', zone: 'East & North', lat: 17.3457, lng: 78.5522 },
+  { name: 'Alwal', zone: 'East & North', lat: 17.5034, lng: 78.5082 },
 ]
 
 export const TESTIMONIALS = [
