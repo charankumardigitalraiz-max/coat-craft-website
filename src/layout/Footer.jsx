@@ -140,20 +140,46 @@ export function Footer({ onNavigate }) {
         </div>
 
         {/* Bottom Legal Row */}
-        <div className="pt-5 flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-xs text-white/60">
-          <p>© 2027 CoatCraft Painting Service. All rights reserved.</p>
-          <span className="hidden sm:inline text-white/30" aria-hidden="true">·</span>
-          <p>
-            Designed by{' '}
+        <div className="pt-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/60">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+            <p>© 2027 CoatCraft Painting Service. All rights reserved.</p>
+            <span className="hidden sm:inline text-white/30" aria-hidden="true">·</span>
+            <p>
+              Designed by{' '}
+              <a
+                href="https://digitalraiz.co.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white/90 hover:text-white underline decoration-white/30 hover:decoration-white underline-offset-4 transition-colors"
+              >
+                DigitalRaiz Creative Solutions
+              </a>
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
             <a
-              href="https://digitalraiz.co.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-white/90 hover:text-white underline decoration-white/30 hover:decoration-white underline-offset-4 transition-colors"
+              href="/privacy-policy"
+              onClick={(e) => handleNav(e, '/privacy-policy')}
+              className="hover:text-white transition-colors"
             >
-              DigitalRaiz Creative Solutions
+              Privacy Policy
             </a>
-          </p>
+            <a
+              href="/terms"
+              onClick={(e) => handleNav(e, '/terms')}
+              className="hover:text-white transition-colors"
+            >
+              Terms &amp; Conditions
+            </a>
+            <a
+              href="/warranty-policy"
+              onClick={(e) => handleNav(e, '/warranty-policy')}
+              className="hover:text-white transition-colors"
+            >
+              Warranty Policy
+            </a>
+          </div>
         </div>
       </div>
     </footer>

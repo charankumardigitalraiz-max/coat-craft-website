@@ -11,10 +11,16 @@ import { ServicesSection } from './components/ServicesSection'
 import { ACCENT_THEMES, DEFAULT_ACCENT } from './data/themes'
 import { Footer } from './layout/Footer'
 import { Navbar } from './layout/Navbar'
+import { PolicyPage } from './pages/PolicyPage'
 import { PricingPage } from './pages/PricingPage'
 
+const POLICY_ROUTES = ['/privacy-policy', '/terms', '/warranty-policy']
+
 function normalizePath(pathname) {
-  return pathname === '/pricing' || pathname === '/pricing/' ? '/pricing' : '/'
+  const clean = pathname.replace(/\/+$/, '') || '/'
+  if (clean === '/pricing') return '/pricing'
+  if (POLICY_ROUTES.includes(clean)) return clean
+  return '/'
 }
 
 function getInitialAccent() {
@@ -54,11 +60,11 @@ export default function App() {
   const navigate = useCallback((to) => {
     if (!to) return
 
-    if (to === '/pricing') {
-      if (window.location.pathname !== '/pricing') {
-        window.history.pushState({}, '', '/pricing')
+    if (to === '/pricing' || POLICY_ROUTES.includes(to)) {
+      if (window.location.pathname !== to) {
+        window.history.pushState({}, '', to)
       }
-      setRoute('/pricing')
+      setRoute(to)
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
@@ -124,6 +130,8 @@ export default function App() {
       <main id="top">
         {route === '/pricing' ? (
           <PricingPage />
+        ) : POLICY_ROUTES.includes(route) ? (
+          <PolicyPage route={route} onNavigate={navigate} />
         ) : (
           <>
             <HeroMasonry />
