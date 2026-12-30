@@ -6,7 +6,7 @@ import { ScrollReveal } from './ScrollReveal'
 const PANEL_STYLES = [
   {
     color: '#e31e24',
-    image: '/images/hero-interior.jpg',
+    image: '/images/services/service-interior.jpg',
     short: 'Interior',
     duration: '2–3 Days',
     warranty: '7-Yr Warranty',
@@ -14,7 +14,7 @@ const PANEL_STYLES = [
   },
   {
     color: '#0077b6',
-    image: '/images/cat-exterior.jpg',
+    image: '/images/services/service-exterior.jpg',
     short: 'Exterior',
     duration: '4–5 Days',
     warranty: '7-Yr Weather',
@@ -22,7 +22,7 @@ const PANEL_STYLES = [
   },
   {
     color: '#008541',
-    image: '/images/projects/project-3.jpg',
+    image: '/images/services/service-millwork.jpg',
     short: 'Millwork',
     duration: '1–2 Days',
     warranty: '5-Yr Finish',
@@ -30,7 +30,7 @@ const PANEL_STYLES = [
   },
   {
     color: '#c46800',
-    image: '/images/projects/project-4.jpg',
+    image: '/images/services/service-texture.jpg',
     short: 'Texture',
     duration: '3–4 Days',
     warranty: '5-Yr Finish',
@@ -38,7 +38,7 @@ const PANEL_STYLES = [
   },
   {
     color: '#662d91',
-    image: '/images/cat-color.jpg',
+    image: '/images/services/service-consultation.jpg',
     short: 'Consultation',
     duration: '1 Visit',
     warranty: 'On-Site Free',
@@ -46,7 +46,7 @@ const PANEL_STYLES = [
   },
   {
     color: '#b5006b',
-    image: '/images/projects/project-6.jpg',
+    image: '/images/services/service-commercial.jpg',
     short: 'Commercial',
     duration: '3–5 Days',
     warranty: '7-Yr Warranty',
