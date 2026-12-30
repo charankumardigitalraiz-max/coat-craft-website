@@ -104,8 +104,6 @@ export default function App() {
     }
   }, [mode])
 
-  const currentTheme = ACCENT_THEMES.find((t) => t.id === accent) ?? ACCENT_THEMES[0]
-
   const handleServiceBooking = () => {
     document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' })
   }
@@ -139,7 +137,7 @@ export default function App() {
         )}
       </main>
 
-      <Footer currentTheme={currentTheme} onNavigate={navigate} />
+      <Footer onNavigate={navigate} />
 
       <FloatingCallButton />
     </div>

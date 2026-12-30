@@ -12,7 +12,7 @@ const QUICK_LINK_META = {
   '#quote': { icon: 'phone', color: '#ff6b6f' },
 }
 
-export function Footer({ currentTheme, onNavigate }) {
+export function Footer({ onNavigate }) {
   const handleNav = (e, href) => {
     if (onNavigate) {
       e.preventDefault()
@@ -37,15 +37,11 @@ export function Footer({ currentTheme, onNavigate }) {
               Professional interior, exterior, and architectural painting service
               across <strong className="text-white">Hyderabad &amp; Bengaluru</strong>.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs text-white/85">
-              <span
-                className="swatch-chip w-2.5 h-2.5 rounded-full bg-accent shrink-0 ring-1 ring-white/40"
-                aria-hidden="true"
-              />
-              <span>
-                Theme: <strong className="text-white font-semibold">{currentTheme.name}</strong>
-              </span>
-            </div>
+            <p className="text-xs text-white/65 leading-relaxed max-w-xs">
+              Trained in-house painters, proper surface preparation, full furniture
+              masking, clean application, and a neat handover backed by up to a
+              7-year service warranty.
+            </p>
           </div>
 
           {/* Services Column — clean borderless colored icons */}

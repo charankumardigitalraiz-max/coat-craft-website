@@ -147,17 +147,6 @@ export function Navbar({
             </span>
             <span>{PHONE_DISPLAY}</span>
           </a>
-          <a
-            href="#quote"
-            onClick={(e) => handleLinkClick(e, '#quote')}
-            className="hidden sm:inline-flex items-center gap-1.5 pl-5 pr-4 py-2 rounded-full bg-accent text-accent-contrast text-xs font-semibold uppercase tracking-[0.08em] hover:bg-accent-hover transition shadow-sm group"
-          >
-            <span>Book Visit</span>
-            <Icon
-              name="arrow-right"
-              className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-            />
-          </a>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((o) => !o)}
@@ -199,13 +188,6 @@ export function Navbar({
           >
             <Icon name="phone" className="w-4 h-4" />
             <span>{PHONE_DISPLAY}</span>
-          </a>
-          <a
-            href="#quote"
-            onClick={(e) => handleLinkClick(e, '#quote')}
-            className="mt-2 px-5 py-2.5 rounded-full bg-accent text-accent-contrast text-xs font-semibold uppercase tracking-[0.08em] text-center"
-          >
-            Book Site Visit
           </a>
         </nav>
       )}
