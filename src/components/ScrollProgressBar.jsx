@@ -1,22 +1,34 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 export function ScrollProgressBar() {
-  const [progress, setProgress] = useState(0)
+  const barRef = useRef(null)
 
   useEffect(() => {
+    let rafId = 0
+
     const update = () => {
+      rafId = 0
+      const bar = barRef.current
+      if (!bar) return
       const scrollTop = window.scrollY
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight
-      setProgress(docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0)
+      const ratio = docHeight > 0 ? Math.max(0, Math.min(1, scrollTop / docHeight)) : 0
+      bar.style.transform = `scaleX(${ratio})`
+    }
+
+    const onScroll = () => {
+      if (rafId) return
+      rafId = requestAnimationFrame(update)
     }
 
     update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
     }
   }, [])
 
@@ -26,8 +38,9 @@ export function ScrollProgressBar() {
       className="fixed top-0 inset-x-0 z-50 h-[3px] pointer-events-none bg-transparent"
     >
       <div
-        className="h-full lw-spectrum-bar origin-left transition-[width] duration-75 ease-out"
-        style={{ width: `${progress}%` }}
+        ref={barRef}
+        className="h-full w-full lw-spectrum-bar origin-left"
+        style={{ transform: 'scaleX(0)' }}
       />
     </div>
   )

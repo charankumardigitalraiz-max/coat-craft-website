@@ -29,7 +29,7 @@ export function ServiceAreasSection() {
   return (
     <section
       id="areas"
-      className="relative overflow-hidden bg-bg py-16 sm:py-10 theme-surface"
+      className="relative overflow-hidden bg-bg py-16 sm:py-7 theme-surface"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
         {/* Centered Header + Giant Editorial City Switcher */}
@@ -92,7 +92,7 @@ export function ServiceAreasSection() {
       </div>
 
       {/* Smooth Infinite Flowing Marquee of Active City Neighborhoods */}
-      <div className="marquee-wrap relative my-10 py-2 overflow-hidden">
+      {/* <div className="marquee-wrap relative my-10 py-2 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10"
@@ -122,7 +122,7 @@ export function ServiceAreasSection() {
             </span>
           ))}
         </div>
-      </div>
+      </div> */}
 
       {/* Clean Open Borderless 4-Column Directory + Inline Action Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4">

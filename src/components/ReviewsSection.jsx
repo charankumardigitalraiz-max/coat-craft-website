@@ -16,26 +16,38 @@ function StarRow() {
 
 export function ReviewsSection() {
   const [active, setActive] = useState(0)
-  const [offset, setOffset] = useState(0)
   const sectionRef = useRef(null)
+  const glowRef = useRef(null)
+  const markRef = useRef(null)
+  const quoteWrapRef = useRef(null)
   const current = TESTIMONIALS[active] ?? TESTIMONIALS[0]
 
   useEffect(() => {
     let rafId = 0
 
     const updateParallax = () => {
+      rafId = 0
       const el = sectionRef.current
       if (!el) return
       const rect = el.getBoundingClientRect()
-      const viewportCenter = window.innerHeight / 2
+      const viewportHeight = window.innerHeight
       const sectionCenter = rect.top + rect.height / 2
-      // Normalized distance from viewport center (-1 to +1)
-      const normalized = Math.max(-1, Math.min(1, (sectionCenter - viewportCenter) / window.innerHeight))
-      setOffset(normalized)
+      const offset = Math.max(-1, Math.min(1, (sectionCenter - viewportHeight / 2) / viewportHeight))
+
+      if (glowRef.current) {
+        glowRef.current.style.transform = `translate3d(-50%, calc(-50% + ${offset * 55}px), 0) scale(${1.05 - Math.abs(offset) * 0.2})`
+      }
+      if (markRef.current) {
+        markRef.current.style.transform = `translate3d(-50%, ${offset * -70}px, 0)`
+      }
+      if (quoteWrapRef.current) {
+        quoteWrapRef.current.style.transform = `translate3d(0, ${offset * 32}px, 0) scale(${1 - Math.abs(offset) * 0.05})`
+        quoteWrapRef.current.style.opacity = `${1 - Math.abs(offset) * 0.25}`
+      }
     }
 
     const onScroll = () => {
-      cancelAnimationFrame(rafId)
+      if (rafId) return
       rafId = requestAnimationFrame(updateParallax)
     }
 
@@ -43,16 +55,11 @@ export function ReviewsSection() {
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
     return () => {
-      cancelAnimationFrame(rafId)
+      if (rafId) cancelAnimationFrame(rafId)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
   }, [])
-
-  const focusScale = 1 - Math.abs(offset) * 0.06
-  const quoteLift = offset * 38
-  const markDrift = offset * -70
-  const glowDrift = offset * 55
 
   return (
     <section
@@ -60,24 +67,20 @@ export function ReviewsSection() {
       ref={sectionRef}
       className="relative overflow-hidden bg-bg py-16 sm:py-20 theme-surface"
     >
-      {/* Scroll-linked ambient color glow */}
+      {/* Scroll-linked ambient color glow (hidden on mobile for smooth GPU scrolling) */}
       <div
+        ref={glowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full opacity-14 blur-3xl transition-transform duration-150 ease-out"
-        style={{
-          backgroundColor: 'var(--accent)',
-          transform: `translate3d(-50%, calc(-50% + ${glowDrift}px), 0) scale(${1.05 - Math.abs(offset) * 0.2})`,
-        }}
+        className="hidden sm:block pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full opacity-14 blur-3xl"
+        style={{ backgroundColor: 'var(--accent)' }}
       />
 
       {/* Scroll-linked oversized decorative Cookie quote mark */}
       <span
+        ref={markRef}
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 text-[150px] sm:text-[190px] leading-none text-accent/10 select-none transition-transform duration-150 ease-out"
-        style={{
-          fontFamily: 'var(--font-display)',
-          transform: `translate3d(-50%, ${markDrift}px, 0)`,
-        }}
+        className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 text-[150px] sm:text-[190px] leading-none text-accent/10 select-none"
+        style={{ fontFamily: 'var(--font-display)' }}
       >
         “
       </span>
@@ -99,13 +102,7 @@ export function ReviewsSection() {
         </ScrollReveal>
 
         {/* Scroll-linked scale & vertical glide on the live quote */}
-        <div
-          style={{
-            transform: `translate3d(0, ${quoteLift}px, 0) scale(${focusScale})`,
-            opacity: 1 - Math.abs(offset) * 0.28,
-            transition: 'transform 160ms ease-out, opacity 160ms ease-out',
-          }}
-        >
+        <div ref={quoteWrapRef}>
           <blockquote
             key={current.name}
             className="hero-enter text-lg sm:text-xl lg:text-[24px] font-medium leading-[1.45] tracking-[-0.01em] text-ink min-h-[84px] flex items-center justify-center"

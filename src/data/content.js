@@ -4,7 +4,7 @@ export const PHONE_HREF = 'tel:+919494613601'
 export const NAV_LINKS = [
   { href: '#services', label: 'Services' },
   { href: '#projects', label: 'Projects' },
-  { href: '#pricing', label: 'Pricing' },
+  { href: '/pricing', label: 'Pricing' },
   { href: '#areas', label: 'Areas' },
   { href: '#quote', label: 'Contact' },
 ]

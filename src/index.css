@@ -4,7 +4,7 @@
   Ashion-inspired clean editorial design system with highlight-only theming:
   - Crisp pure white canvas (#ffffff), ultra-light neutral surfaces (#f4f4f4),
     sharp near-black headings (#111111), and neutral gray body copy (#666666).
-  - Display script font: Cookie. Primary UI & body font: Montserrat.
+  - Display script font: Cookie. Primary UI & body font: Plus Jakarta Sans.
   - [data-accent="..."] swaps ONLY the highlight tokens (--accent*).
   - [data-mode="light" | "dark"] lets users override system color-scheme.
 */
@@ -12,7 +12,7 @@
 :root {
   color-scheme: light dark;
 
-  --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-display: 'Cookie', cursive;
 
   /* Livewell reference brand spectrum palette */
@@ -505,33 +505,29 @@ input[type='range'] {
 
 .scroll-reveal {
   opacity: 0;
-  will-change: opacity, transform, filter;
   transition:
-    opacity 820ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 880ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 760ms cubic-bezier(0.16, 1, 0.3, 1);
-  filter: blur(5px);
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .scroll-reveal[data-variant='up'] {
-  transform: translate3d(0, 58px, 0) scale(0.975);
+  transform: translate3d(0, 32px, 0);
 }
 
 .scroll-reveal[data-variant='left'] {
-  transform: translate3d(-56px, 16px, 0) scale(0.975);
+  transform: translate3d(-32px, 12px, 0);
 }
 
 .scroll-reveal[data-variant='right'] {
-  transform: translate3d(56px, 16px, 0) scale(0.975);
+  transform: translate3d(32px, 12px, 0);
 }
 
 .scroll-reveal[data-variant='scale'] {
-  transform: translate3d(0, 38px, 0) scale(0.92);
+  transform: translate3d(0, 22px, 0) scale(0.96);
 }
 
 .scroll-reveal[data-visible='true'] {
   opacity: 1;
-  filter: blur(0);
   transform: translate3d(0, 0, 0) scale(1);
 }
 

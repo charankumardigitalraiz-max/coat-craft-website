@@ -3,99 +3,99 @@ import { Icon } from './Icons'
 import { ScrollReveal } from './ScrollReveal'
 
 const PRICING_TABS = [
-  { id: 'home', label: 'By Home Size' },
-  { id: 'sqft', label: 'Per Sq Ft Rates' },
+  { id: 'with-paint', label: 'With Paint' },
+  { id: 'without-paint', label: 'Without Paint' },
 ]
 
-const HOME_SIZE_ROWS = [
+const WITH_PAINT_ROWS = [
+  {
+    service: 'Economy Emulsion',
+    included: 'Basic matte finish · Best for rental homes',
+    amount: '₹12k+',
+    unit: '1 BHK Est.',
+    icon: 'roller',
+    tint: '#00a651',
+  },
+  {
+    service: 'Standard Emulsion',
+    included: 'Smooth washable matte · Everyday family rooms',
+    amount: '₹16k+',
+    unit: '1 BHK Est.',
+    icon: 'palette',
+    tint: '#00aeef',
+  },
+  {
+    service: 'Premium Emulsion',
+    included: 'Stain-resistant silky finish · Richer colors',
+    amount: '₹22k+',
+    unit: '1 BHK Est.',
+    icon: 'sparkles',
+    tint: '#f7941d',
+  },
+  {
+    service: 'Luxury Satin / Royale',
+    included: 'Ultra-smooth pearl sheen · Anti-fungal & long life',
+    amount: '₹28k+',
+    unit: '1 BHK Est.',
+    icon: 'shield',
+    tint: '#662d91',
+  },
+  {
+    service: 'Exterior Weatherproof',
+    included: 'UV & rain shield · Crack seal & anti-algal coat',
+    amount: '₹25k+',
+    unit: 'Full Home',
+    icon: 'building',
+    tint: '#e31e24',
+  },
+]
+
+const WITHOUT_PAINT_ROWS = [
   {
     service: '1 BHK Apartment',
-    included: 'Interior repaint · ~600–800 sq ft · 2 coats',
-    amount: '₹12k+',
-    unit: 'Est. Total',
+    included: 'Wall prep, masking, sanding & 2-coat painting',
+    amount: '₹6.5k+',
+    unit: 'Labour Only',
     icon: 'roller',
     tint: '#e31e24',
   },
   {
     service: '2 BHK Apartment',
-    included: 'Interior repaint · ~900–1,200 sq ft · 2 coats',
-    amount: '₹18.5k+',
-    unit: 'Est. Total',
+    included: 'Trained crew, floor covering & clean handover',
+    amount: '₹9.5k+',
+    unit: 'Labour Only',
     icon: 'sparkles',
     tint: '#f7941d',
   },
   {
     service: '3 BHK Apartment',
-    included: 'Interior repaint · ~1,300–1,700 sq ft · 2 coats',
-    amount: '₹25k+',
-    unit: 'Est. Total',
+    included: 'Dedicated crew, putty touch-up & 2 coats',
+    amount: '₹13.5k+',
+    unit: 'Labour Only',
     icon: 'building',
     tint: '#00aeef',
   },
   {
     service: '4 BHK / Villa',
-    included: 'Full interior & exterior · Putty, primer & 2 coats',
-    amount: '₹38k+',
-    unit: 'Est. Total',
+    included: 'Full interior & exterior painting crew',
+    amount: '₹20k+',
+    unit: 'Labour Only',
     icon: 'shield',
     tint: '#662d91',
   },
   {
     service: 'Single Room / Wall',
-    included: 'Quick refresh or accent feature wall in 1 day',
-    amount: '₹3.5k+',
-    unit: 'Est. Total',
-    icon: 'palette',
-    tint: '#00a651',
-  },
-]
-
-const SQFT_ROWS = [
-  {
-    service: 'Interior Repainting',
-    included: 'Wall prep, masking & 2 finish coats',
-    amount: '₹14',
-    unit: 'per sq ft',
-    icon: 'roller',
-    tint: '#e31e24',
-  },
-  {
-    service: 'Fresh Interior Painting',
-    included: '2-coat putty, primer & 2 finish coats',
-    amount: '₹22',
-    unit: 'per sq ft',
-    icon: 'sparkles',
-    tint: '#f7941d',
-  },
-  {
-    service: 'Exterior Painting',
-    included: 'Surface wash, crack seal & 2 UV coats',
-    amount: '₹18',
-    unit: 'per sq ft',
-    icon: 'building',
-    tint: '#00aeef',
-  },
-  {
-    service: 'Texture / Limewash Wall',
-    included: 'Skim coat & hand-troweled feature wall',
-    amount: '₹45',
-    unit: 'per sq ft',
-    icon: 'layers',
-    tint: '#662d91',
-  },
-  {
-    service: 'Door & Frame Enamel',
-    included: 'Wood sanding, primer & satin enamel',
-    amount: '₹350',
-    unit: 'per door',
+    included: 'Quick 1-day repaint or accent feature wall',
+    amount: '₹2k+',
+    unit: 'Labour Only',
     icon: 'palette',
     tint: '#00a651',
   },
 ]
 
 export function PricingSection() {
-  const [activeTab, setActiveTab] = useState('home')
-  const rows = activeTab === 'home' ? HOME_SIZE_ROWS : SQFT_ROWS
+  const [activeTab, setActiveTab] = useState('with-paint')
+  const rows = activeTab === 'with-paint' ? WITH_PAINT_ROWS : WITHOUT_PAINT_ROWS
   return (
     <section
       id="pricing"
@@ -160,14 +160,14 @@ export function PricingSection() {
             </ScrollReveal>
 
             <ScrollReveal variant="scale" delay={60}>
-              <div className="rounded-3xl bg-surface shadow-[0_24px_60px_-24px_rgba(15,23,42,0.16)] overflow-hidden theme-surface">
-                <ul className="divide-y divide-border/60">
+              <div className="sm:rounded-3xl sm:bg-surface sm:shadow-[0_24px_60px_-24px_rgba(15,23,42,0.16)] sm:overflow-hidden sm:theme-surface">
+                <ul className="space-y-3 sm:space-y-0 sm:divide-y sm:divide-border/60">
                   {rows.map((row) => (
                     <li
                       key={`${activeTab}-${row.service}`}
-                      className="group flex items-center justify-between gap-4 px-5 sm:px-7 py-4 transition-colors hover:bg-surface-subtle/60"
+                      className="group flex items-center justify-between gap-3.5 sm:gap-4 rounded-2xl bg-surface shadow-[0_8px_24px_-12px_rgba(15,23,42,0.14)] border border-border/60 px-4 py-3.5 theme-surface sm:rounded-none sm:bg-transparent sm:shadow-none sm:border-0 sm:px-7 sm:py-4 transition-colors sm:hover:bg-surface-subtle/60"
                     >
-                      <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
                         <span
                           className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
                           style={{
@@ -178,7 +178,7 @@ export function PricingSection() {
                           <Icon name={row.icon} className="w-[18px] h-[18px]" />
                         </span>
                         <div>
-                          <p className="text-[15px] font-semibold text-ink leading-snug">
+                          <p className="text-[14px] sm:text-[15px] font-semibold text-ink leading-snug">
                             {row.service}
                           </p>
                           <p className="text-xs font-medium text-ink-muted leading-snug mt-0.5">
@@ -187,9 +187,9 @@ export function PricingSection() {
                         </div>
                       </div>
 
-                      <div className="shrink-0 text-right tabular-nums whitespace-nowrap pl-4 border-l border-border/60 min-w-[96px]">
+                      <div className="shrink-0 text-right tabular-nums whitespace-nowrap pl-3.5 sm:pl-4 border-l border-border/60 min-w-[84px] sm:min-w-[96px]">
                         <span
-                          className="block text-2xl sm:text-[26px] font-extrabold leading-none tracking-tight"
+                          className="block text-xl sm:text-[26px] font-extrabold leading-none tracking-tight"
                           style={{ color: row.tint }}
                         >
                           {row.amount}

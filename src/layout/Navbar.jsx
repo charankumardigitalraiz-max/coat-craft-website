@@ -4,17 +4,82 @@ import { Logo } from '../components/Logo'
 import { ThemeSwitcher } from '../components/ThemeSwitcher'
 import { NAV_LINKS, PHONE_DISPLAY, PHONE_HREF } from '../data/content'
 
-export function Navbar({ accent, onAccentChange, mode, onModeToggle }) {
+export function Navbar({
+  accent,
+  onAccentChange,
+  mode,
+  onModeToggle,
+  route = '/',
+  onNavigate,
+}) {
   const [activeHref, setActiveHref] = useState(NAV_LINKS[0]?.href ?? '#services')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const currentActiveHref = route === '/pricing' ? '/pricing' : activeHref
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    onScroll()
+    const hashLinks = NAV_LINKS.filter((link) => link.href.startsWith('#'))
+    const sections = hashLinks
+      .map((link) => ({
+        href: link.href,
+        el: document.getElementById(link.href.slice(1)),
+      }))
+      .filter((item) => item.el)
+
+    let rafId = 0
+
+    const updateOnScroll = () => {
+      rafId = 0
+      const scrollY = window.scrollY
+      setScrolled(scrollY > 20)
+
+      if (route === '/pricing') {
+        setActiveHref('/pricing')
+        return
+      }
+
+      if (!sections.length) return
+
+      const nearBottom =
+        window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40
+      if (nearBottom) {
+        setActiveHref(sections[sections.length - 1].href)
+        return
+      }
+
+      const probe = scrollY + Math.min(200, window.innerHeight * 0.3)
+      let current = sections[0].href
+      for (const section of sections) {
+        if (section.el.offsetTop <= probe) {
+          current = section.href
+        }
+      }
+      setActiveHref(current)
+    }
+
+    const onScroll = () => {
+      if (rafId) return
+      rafId = requestAnimationFrame(updateOnScroll)
+    }
+
+    updateOnScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [route])
+
+  const handleLinkClick = (e, href) => {
+    if (onNavigate) {
+      e.preventDefault()
+      onNavigate(href)
+    }
+    setActiveHref(href === '/' ? '#services' : href)
+    setMobileMenuOpen(false)
+  }
 
   return (
     <header
@@ -31,8 +96,8 @@ export function Navbar({ accent, onAccentChange, mode, onModeToggle }) {
       >
         {/* Signature Multi-Color Paint Roller Logo */}
         <a
-          href="#top"
-          onClick={() => setActiveHref('#services')}
+          href="/"
+          onClick={(e) => handleLinkClick(e, '/')}
           aria-label="CoatCraft Painting Service home"
           className="text-ink shrink-0"
         >
@@ -45,12 +110,12 @@ export function Navbar({ accent, onAccentChange, mode, onModeToggle }) {
           className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-surface-subtle/90"
         >
           {NAV_LINKS.map((link) => {
-            const isActive = activeHref === link.href
+            const isActive = currentActiveHref === link.href
             return (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setActiveHref(link.href)}
+                onClick={(e) => handleLinkClick(e, link.href)}
                 aria-current={isActive ? 'location' : undefined}
                 className={`px-5 py-1.5 rounded-full text-[12px] font-semibold uppercase tracking-[0.07em] transition-all duration-200 ${
                   isActive
@@ -84,7 +149,7 @@ export function Navbar({ accent, onAccentChange, mode, onModeToggle }) {
           </a>
           <a
             href="#quote"
-            onClick={() => setActiveHref('#quote')}
+            onClick={(e) => handleLinkClick(e, '#quote')}
             className="hidden sm:inline-flex items-center gap-1.5 pl-5 pr-4 py-2 rounded-full bg-accent text-accent-contrast text-xs font-semibold uppercase tracking-[0.08em] hover:bg-accent-hover transition shadow-sm group"
           >
             <span>Book Visit</span>
@@ -112,15 +177,12 @@ export function Navbar({ accent, onAccentChange, mode, onModeToggle }) {
           className="lg:hidden max-w-[1440px] mx-auto mt-2 rounded-2xl bg-surface/95 backdrop-blur-lg shadow-[0_12px_32px_rgba(30,58,95,0.12)] p-3 flex flex-col gap-1"
         >
           {NAV_LINKS.map((link) => {
-            const isActive = activeHref === link.href
+            const isActive = currentActiveHref === link.href
             return (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => {
-                  setActiveHref(link.href)
-                  setMobileMenuOpen(false)
-                }}
+                onClick={(e) => handleLinkClick(e, link.href)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-[0.08em] transition ${
                   isActive
                     ? 'bg-accent-soft text-accent'
@@ -140,10 +202,7 @@ export function Navbar({ accent, onAccentChange, mode, onModeToggle }) {
           </a>
           <a
             href="#quote"
-            onClick={() => {
-              setActiveHref('#quote')
-              setMobileMenuOpen(false)
-            }}
+            onClick={(e) => handleLinkClick(e, '#quote')}
             className="mt-2 px-5 py-2.5 rounded-full bg-accent text-accent-contrast text-xs font-semibold uppercase tracking-[0.08em] text-center"
           >
             Book Site Visit

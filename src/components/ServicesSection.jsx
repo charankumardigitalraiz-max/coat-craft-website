@@ -67,7 +67,8 @@ export function ServicesSection({ onRequestQuote }) {
               className="text-3xl text-accent leading-none mb-1"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              Hover or tap to expand
+              <span className="hidden lg:inline">Hover or tap to expand</span>
+              <span className="lg:hidden">What we do</span>
             </p>
             <h2 className="ashion-section-title text-2xl sm:text-3xl text-ink">
               Our Painting Services
@@ -203,92 +204,93 @@ export function ServicesSection({ onRequestQuote }) {
           </div>
         </ScrollReveal>
 
-        {/* Mobile / Tablet: Clean Expanding Vertical Accordion */}
-        <div className="lg:hidden space-y-3">
-          {SERVICES.map((service, idx) => {
-            const panel = PANEL_STYLES[idx % PANEL_STYLES.length]
-            const isActive = idx === activeIndex
-            return (
-              <article
-                key={service.id}
-                className="rounded-2xl overflow-hidden border border-border bg-surface shadow-xs theme-surface"
-              >
-                <button
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-expanded={isActive}
-                  className="w-full flex items-center gap-3.5 px-4 py-3.5 text-left cursor-pointer"
-                  style={
-                    isActive
-                      ? { backgroundColor: panel.color, color: '#ffffff' }
-                      : undefined
-                  }
-                >
-                  <span
-                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                    style={{
-                      backgroundColor: isActive
-                        ? 'rgba(255,255,255,0.2)'
-                        : `color-mix(in oklab, ${panel.color} 14%, transparent)`,
-                      color: isActive ? '#ffffff' : panel.color,
-                    }}
-                  >
-                    <Icon name={service.icon} className="w-4 h-4" />
-                  </span>
-                  <span className="flex-1 min-w-0">
-                    <span className="block text-sm font-bold truncate">
-                      {service.title}
-                    </span>
-                    <span className={`block text-[11px] ${isActive ? 'text-white/80' : 'text-ink-subtle'}`}>
-                      {panel.duration} · {panel.warranty}
-                    </span>
-                  </span>
-                  <span className="text-xs font-extrabold opacity-75">
-                    0{idx + 1}
-                  </span>
-                </button>
+        {/* Mobile / Tablet: Smooth Horizontal Swipe Carousel */}
+        <div className="lg:hidden">
+          <div className="flex items-center justify-end gap-1.5 mb-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-subtle">
+            <span>Swipe to explore</span>
+            <Icon name="arrow-right" className="w-3.5 h-3.5 text-accent" />
+          </div>
 
-                {isActive && (
-                  <div className="space-y-4">
-                    <div className="relative h-48 overflow-hidden">
-                      <img
-                        src={panel.image}
-                        alt={service.title}
-                        className="w-full h-full object-cover"
-                      />
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:-mx-6 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {SERVICES.map((service, idx) => {
+              const panel = PANEL_STYLES[idx % PANEL_STYLES.length]
+              return (
+                <article
+                  key={service.id}
+                  className="w-[82vw] max-w-[330px] sm:w-[320px] shrink-0 snap-center flex flex-col rounded-3xl overflow-hidden bg-surface shadow-[0_12px_32px_-16px_rgba(15,23,42,0.16)] border border-border/60 theme-surface"
+                >
+                  {/* Photo Header with Color Gradient */}
+                  <div className="relative h-48 overflow-hidden">
+                    <img
+                      src={panel.image}
+                      alt={service.title}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background: `linear-gradient(180deg, rgba(12,24,42,0.12) 0%, color-mix(in oklab, ${panel.color} 68%, rgba(12,24,42,0.78)) 100%)`,
+                      }}
+                      aria-hidden="true"
+                    />
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 text-white">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs border border-white/25 text-[10px] font-bold uppercase tracking-[0.08em]">
+                        <span>0{idx + 1}</span>
+                        <span>·</span>
+                        <span>{panel.duration}</span>
+                      </span>
+                      <span className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center">
+                        <Icon name={service.icon} className="w-4 h-4" />
+                      </span>
                     </div>
-                    <div className="px-4 pb-5 space-y-3">
-                      <p className="text-sm text-ink-muted leading-relaxed">
+                    <div className="absolute bottom-3.5 left-4 right-4 text-white">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-white/85">
+                        {panel.warranty}
+                      </p>
+                      <h3 className="text-xl font-bold leading-tight tracking-tight">
+                        {service.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Card Body */}
+                  <div className="flex-1 flex flex-col justify-between p-4 gap-4">
+                    <div className="space-y-3">
+                      <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                         {service.description}
                       </p>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-1.5">
                         {panel.points.map((point) => (
                           <span
                             key={point}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-subtle text-xs font-medium text-ink"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                            style={{
+                              color: panel.color,
+                              backgroundColor: `color-mix(in oklab, ${panel.color} 10%, transparent)`,
+                            }}
                           >
-                            <span style={{ color: panel.color }}>
-                              <Icon name="check" className="w-3 h-3" />
-                            </span>
+                            <Icon name="check" className="w-3 h-3" />
                             {point}
                           </span>
                         ))}
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => onRequestQuote?.(service.title)}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-xs font-semibold uppercase tracking-[0.08em] cursor-pointer"
-                        style={{ backgroundColor: panel.color }}
-                      >
-                        <span>Book This Service</span>
-                        <Icon name="arrow-right" className="w-3.5 h-3.5" />
-                      </button>
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onRequestQuote?.(service.title)}
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-white text-xs font-bold uppercase tracking-[0.08em] shadow-xs active:scale-[0.98] transition cursor-pointer"
+                      style={{ backgroundColor: panel.color }}
+                    >
+                      <span>Book This Service</span>
+                      <Icon name="arrow-right" className="w-3.5 h-3.5" />
+                    </button>
                   </div>
-                )}
-              </article>
-            )
-          })}
+                </article>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

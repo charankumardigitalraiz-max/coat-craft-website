@@ -2,25 +2,35 @@ import { Icon } from '../components/Icons'
 import { Logo } from '../components/Logo'
 import { NAV_LINKS, PHONE_DISPLAY, PHONE_HREF, SERVICES } from '../data/content'
 
-const CURRENT_YEAR = new Date().getFullYear()
-
 const SERVICE_COLORS = ['#ff6b6f', '#5ce1ff', '#5be09b', '#ffb84d', '#e58de0']
 
 const QUICK_LINK_META = {
   '#top': { icon: 'sparkles', color: '#ffb84d' },
   '#services': { icon: 'roller', color: '#5ce1ff' },
   '#projects': { icon: 'layers', color: '#5be09b' },
+  '/pricing': { icon: 'palette', color: '#ffd166' },
   '#quote': { icon: 'phone', color: '#ff6b6f' },
 }
 
-export function Footer({ currentTheme }) {
+export function Footer({ currentTheme, onNavigate }) {
+  const handleNav = (e, href) => {
+    if (onNavigate) {
+      e.preventDefault()
+      onNavigate(href)
+    }
+  }
   return (
     <footer className="bg-footer-bg text-white theme-surface">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
-            <a href="#top" aria-label="CoatCraft Painting Service home" className="inline-block">
+            <a
+              href="/"
+              onClick={(e) => handleNav(e, '/')}
+              aria-label="CoatCraft Painting Service home"
+              className="inline-block"
+            >
               <Logo inverted size="lg" />
             </a>
             <p className="text-sm text-white/75 leading-relaxed max-w-xs">
@@ -53,6 +63,7 @@ export function Footer({ currentTheme }) {
                   <li key={service.id}>
                     <a
                       href="#services"
+                      onClick={(e) => handleNav(e, '#services')}
                       className="group inline-flex items-center gap-3 text-sm text-white/80 hover:text-white transition-all duration-200 hover:translate-x-1"
                     >
                       <span
@@ -86,6 +97,7 @@ export function Footer({ currentTheme }) {
                   <li key={link.href}>
                     <a
                       href={link.href}
+                      onClick={(e) => handleNav(e, link.href)}
                       className="group inline-flex items-center gap-3 text-sm text-white/80 hover:text-white transition-all duration-200 hover:translate-x-1"
                     >
                       <span
@@ -132,13 +144,19 @@ export function Footer({ currentTheme }) {
         </div>
 
         {/* Bottom Legal Row */}
-        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+        <div className="pt-5 flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-xs text-white/60">
           <p>© 2027 CoatCraft Painting Service. All rights reserved.</p>
+          <span className="hidden sm:inline text-white/30" aria-hidden="true">·</span>
           <p>
             Designed by{' '}
-            <span className="font-semibold text-white/90">
+            <a
+              href="https://digitalraiz.co.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white/90 hover:text-white underline decoration-white/30 hover:decoration-white underline-offset-4 transition-colors"
+            >
               DigitalRaiz Creative Solutions
-            </span>
+            </a>
           </p>
         </div>
       </div>
