@@ -1,0 +1,142 @@
+import { Icon } from '../components/Icons'
+import { Logo } from '../components/Logo'
+import { NAV_LINKS, PHONE_DISPLAY, PHONE_HREF, SERVICES } from '../data/content'
+
+const CURRENT_YEAR = new Date().getFullYear()
+
+const SERVICE_COLORS = ['#ff6b6f', '#5ce1ff', '#5be09b', '#ffb84d', '#e58de0']
+
+const QUICK_LINK_META = {
+  '#top': { icon: 'sparkles', color: '#ffb84d' },
+  '#services': { icon: 'roller', color: '#5ce1ff' },
+  '#projects': { icon: 'layers', color: '#5be09b' },
+  '#quote': { icon: 'phone', color: '#ff6b6f' },
+}
+
+export function Footer({ currentTheme }) {
+  return (
+    <footer className="bg-footer-bg text-white theme-surface">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-4">
+            <a href="#top" aria-label="CoatCraft Painting Service home" className="inline-block">
+              <Logo inverted size="lg" />
+            </a>
+            <p className="text-sm text-white/75 leading-relaxed max-w-xs">
+              Professional interior, exterior, and architectural painting service —
+              careful prep, crisp cut-lines, and spotless handover.
+            </p>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs text-white/85">
+              <span
+                className="swatch-chip w-2.5 h-2.5 rounded-full bg-accent shrink-0 ring-1 ring-white/40"
+                aria-hidden="true"
+              />
+              <span>
+                Theme: <strong className="text-white font-semibold">{currentTheme.name}</strong>
+              </span>
+            </div>
+          </div>
+
+          {/* Services Column — clean borderless colored icons */}
+          <div className="lg:col-span-3 space-y-5">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+                Painting Services
+              </h3>
+              <span className="block w-8 h-[2px] bg-accent mt-2 rounded-full" aria-hidden="true" />
+            </div>
+            <ul className="space-y-3">
+              {SERVICES.slice(0, 5).map((service, idx) => {
+                const color = SERVICE_COLORS[idx % SERVICE_COLORS.length]
+                return (
+                  <li key={service.id}>
+                    <a
+                      href="#services"
+                      className="group inline-flex items-center gap-3 text-sm text-white/80 hover:text-white transition-all duration-200 hover:translate-x-1"
+                    >
+                      <span
+                        className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+                        style={{ color }}
+                      >
+                        <Icon name={service.icon} className="w-4 h-4" />
+                      </span>
+                      <span className="border-b border-transparent group-hover:border-white/40 pb-0.5 transition-colors">
+                        {service.title}
+                      </span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+
+          {/* Quick Links Column — clean borderless colored icons */}
+          <div className="lg:col-span-2 space-y-5">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+                Quick Links
+              </h3>
+              <span className="block w-8 h-[2px] bg-accent mt-2 rounded-full" aria-hidden="true" />
+            </div>
+            <ul className="space-y-3">
+              {[{ href: '#top', label: 'Home' }, ...NAV_LINKS].map((link) => {
+                const meta = QUICK_LINK_META[link.href] ?? { icon: 'arrow-right', color: '#5ce1ff' }
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      className="group inline-flex items-center gap-3 text-sm text-white/80 hover:text-white transition-all duration-200 hover:translate-x-1"
+                    >
+                      <span
+                        className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+                        style={{ color: meta.color }}
+                      >
+                        <Icon name={meta.icon} className="w-4 h-4" />
+                      </span>
+                      <span className="border-b border-transparent group-hover:border-white/40 pb-0.5 transition-colors">
+                        {link.label}
+                      </span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+
+          {/* Call & Hours Column */}
+          <div className="lg:col-span-3 space-y-5">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+                Call &amp; Hours
+              </h3>
+              <span className="block w-8 h-[2px] bg-accent mt-2 rounded-full" aria-hidden="true" />
+            </div>
+            <a
+              href={PHONE_HREF}
+              className="inline-flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full bg-accent text-accent-contrast text-sm font-bold shadow-md hover:bg-accent-hover transition tabular-nums"
+            >
+              <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                <Icon name="phone" className="w-3.5 h-3.5" />
+              </span>
+              <span>{PHONE_DISPLAY}</span>
+            </a>
+            <div className="text-sm text-white/75 space-y-1">
+              <p>Monday – Saturday</p>
+              <p className="font-medium text-white">9:00 AM – 7:00 PM</p>
+              <p className="text-xs text-white/60 pt-1">
+                Free on-site walkthroughs by appointment.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Legal Row */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+          <p>© {CURRENT_YEAR} CoatCraft Painting Service. All rights reserved.</p>
+          <p>Trained in-house crew · 7-year service warranty</p>
+        </div>
+      </div>
+    </footer>
+  )
+}

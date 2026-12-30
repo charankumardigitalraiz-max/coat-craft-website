@@ -1,0 +1,58 @@
+export const ACCENT_THEMES = [
+  {
+    id: 'crimson',
+    name: 'Spectrum Red',
+    code: 'LW-01',
+    swatchLight: '#e31e24',
+    swatchDark: '#ff6b6f',
+    finish: 'Velvet Matte',
+    pairing: 'Crisp white walls, bold studio doors, navy accents',
+  },
+  {
+    id: 'navy',
+    name: 'Deep Navy',
+    code: 'LW-02',
+    swatchLight: '#1e3a5f',
+    swatchDark: '#7db4f0',
+    finish: 'Eggshell Acrylic',
+    pairing: 'Classic trims, clean feature panels, soft blue walls',
+  },
+  {
+    id: 'emerald',
+    name: 'Fresh Green',
+    code: 'LW-03',
+    swatchLight: '#008541',
+    swatchDark: '#52d992',
+    finish: 'Satin Enamel',
+    pairing: 'Energetic accent walls, crisp baseboards, bright halls',
+  },
+  {
+    id: 'sky',
+    name: 'Vibrant Sky',
+    code: 'LW-04',
+    swatchLight: '#0077b6',
+    swatchDark: '#4fd1ff',
+    finish: 'Low-Sheen Silk',
+    pairing: 'Airy ceilings, smooth plaster walls, sunlit corridors',
+  },
+  {
+    id: 'orange',
+    name: 'Warm Orange',
+    code: 'LW-05',
+    swatchLight: '#c46800',
+    swatchDark: '#ffb457',
+    finish: 'Matte Mineral',
+    pairing: 'Welcoming entryways, textured walls, warm trim lines',
+  },
+  {
+    id: 'indigo',
+    name: 'Royal Indigo',
+    code: 'LW-06',
+    swatchLight: '#662d91',
+    swatchDark: '#c99cf0',
+    finish: 'Velvet Silk',
+    pairing: 'Statement panels, boutique studios, gallery walls',
+  },
+]
+
+export const DEFAULT_ACCENT = 'crimson'

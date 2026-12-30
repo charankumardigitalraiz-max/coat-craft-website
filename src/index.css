@@ -1,0 +1,537 @@
+@import "tailwindcss";
+
+/*
+  Ashion-inspired clean editorial design system with highlight-only theming:
+  - Crisp pure white canvas (#ffffff), ultra-light neutral surfaces (#f4f4f4),
+    sharp near-black headings (#111111), and neutral gray body copy (#666666).
+  - Display script font: Cookie. Primary UI & body font: Montserrat.
+  - [data-accent="..."] swaps ONLY the highlight tokens (--accent*).
+  - [data-mode="light" | "dark"] lets users override system color-scheme.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cookie', cursive;
+
+  /* Livewell reference brand spectrum palette */
+  --lw-red: #e31e24;
+  --lw-orange: #f7941d;
+  --lw-yellow: #fff200;
+  --lw-green: #00a651;
+  --lw-blue: #00aeef;
+  --lw-indigo: #662d91;
+  --lw-violet: #92278f;
+  --lw-magenta: #ec008c;
+  --lw-navy: #1e3a5f;
+
+  /* Neutral surfaces (light default) */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #f8fbff;
+  --surface-strong: #1e3a5f;
+  --border: #e5ebf3;
+  --border-strong: #cdd7e5;
+  --text: #1e3a5f;
+  --text-muted: #4b5563;
+  --text-subtle: #6b7280;
+
+  /* Footer surface (reacts to both accent theme & light/dark mode) */
+  --footer-bg: color-mix(in oklab, var(--accent-light) 24%, #183254);
+
+  /* Signature Ashion pastel tile backgrounds */
+  --pastel-peach: #fae2d2;
+  --pastel-mint: #c9e8dc;
+  --pastel-lavender: #dcdcf0;
+  --pastel-blush: #f7dbe2;
+  --pastel-sky: #d5e8f8;
+
+  /* Full-page colorful pastel section bands (light mode) */
+  --band-cream: #fdf6ec;
+  --band-peach: #fcebe0;
+  --band-mint: #e4f3ec;
+  --band-lavender: #ededf8;
+  --band-blush: #fbe9ee;
+  --band-sky: #e7f1fa;
+
+  /* Default highlight tokens (Livewell Red #e31e24) */
+  --accent-light: #e31e24;
+  --accent-dark: #ff6b6f;
+  --accent-hover-light: #bf161b;
+  --accent-hover-dark: #ff8c8f;
+  --accent-contrast-light: #ffffff;
+  --accent-contrast-dark: #2a0709;
+
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --accent-contrast: var(--accent-contrast-light);
+  --accent-soft: color-mix(in oklab, var(--accent) 9%, var(--surface));
+  --accent-border: color-mix(in oklab, var(--accent) 34%, var(--border));
+
+  accent-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode='light']) {
+    --bg: #111111;
+    --surface: #181818;
+    --surface-subtle: #222222;
+    --surface-strong: #f5f5f5;
+    --border: #2c2c2c;
+    --border-strong: #3e3e3e;
+    --text: #f5f5f5;
+    --text-muted: #b5b5b5;
+    --text-subtle: #8a8a8a;
+
+    --footer-bg: color-mix(in oklab, var(--accent-dark) 9%, #0a0d12);
+
+    --band-cream: #1c1914;
+    --band-peach: #201815;
+    --band-mint: #131d19;
+    --band-lavender: #191823;
+    --band-blush: #20161a;
+    --band-sky: #141c24;
+
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --accent-contrast: var(--accent-contrast-dark);
+  }
+}
+
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --bg: #111111;
+  --surface: #181818;
+  --surface-subtle: #222222;
+  --surface-strong: #f5f5f5;
+  --border: #2c2c2c;
+  --border-strong: #3e3e3e;
+  --text: #f5f5f5;
+  --text-muted: #b5b5b5;
+  --text-subtle: #8a8a8a;
+
+  --footer-bg: color-mix(in oklab, var(--accent-dark) 9%, #0a0d12);
+
+  --band-cream: #1c1914;
+  --band-peach: #201815;
+  --band-mint: #131d19;
+  --band-lavender: #191823;
+  --band-blush: #20161a;
+  --band-sky: #141c24;
+
+  --accent: var(--accent-dark);
+  --accent-hover: var(--accent-hover-dark);
+  --accent-contrast: var(--accent-contrast-dark);
+}
+
+:root[data-mode='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #f8fbff;
+  --surface-strong: #1e3a5f;
+  --border: #e5ebf3;
+  --border-strong: #cdd7e5;
+  --text: #1e3a5f;
+  --text-muted: #4b5563;
+  --text-subtle: #6b7280;
+
+  --footer-bg: color-mix(in oklab, var(--accent-light) 24%, #183254);
+
+  --band-cream: #fdf6ec;
+  --band-peach: #fcebe0;
+  --band-mint: #e4f3ec;
+  --band-lavender: #ededf8;
+  --band-blush: #fbe9ee;
+  --band-sky: #e7f1fa;
+
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --accent-contrast: var(--accent-contrast-light);
+}
+
+/* Highlight-only color themes inspired by Livewell brand spectrum */
+:root[data-accent='crimson'] {
+  --accent-light: #e31e24;
+  --accent-hover-light: #bf161b;
+  --accent-contrast-light: #ffffff;
+  --accent-dark: #ff6b6f;
+  --accent-hover-dark: #ff8c8f;
+  --accent-contrast-dark: #2a0709;
+}
+
+:root[data-accent='navy'] {
+  --accent-light: #1e3a5f;
+  --accent-hover-light: #152b47;
+  --accent-contrast-light: #ffffff;
+  --accent-dark: #7db4f0;
+  --accent-hover-dark: #9ec9f7;
+  --accent-contrast-dark: #07192d;
+}
+
+:root[data-accent='emerald'] {
+  --accent-light: #008541;
+  --accent-hover-light: #006b34;
+  --accent-contrast-light: #ffffff;
+  --accent-dark: #52d992;
+  --accent-hover-dark: #7be3ac;
+  --accent-contrast-dark: #042414;
+}
+
+:root[data-accent='sky'] {
+  --accent-light: #0077b6;
+  --accent-hover-light: #005f92;
+  --accent-contrast-light: #ffffff;
+  --accent-dark: #4fd1ff;
+  --accent-hover-dark: #80ddff;
+  --accent-contrast-dark: #032230;
+}
+
+:root[data-accent='orange'] {
+  --accent-light: #c46800;
+  --accent-hover-light: #a35600;
+  --accent-contrast-light: #ffffff;
+  --accent-dark: #ffb457;
+  --accent-hover-dark: #ffc882;
+  --accent-contrast-dark: #2b1600;
+}
+
+:root[data-accent='indigo'] {
+  --accent-light: #662d91;
+  --accent-hover-light: #512374;
+  --accent-contrast-light: #ffffff;
+  --accent-dark: #c99cf0;
+  --accent-hover-dark: #dabaf5;
+  --accent-contrast-dark: #1d092b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-strong: var(--surface-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-subtle: var(--text-subtle);
+  --color-footer-bg: var(--footer-bg);
+
+  --color-band-cream: var(--band-cream);
+  --color-band-peach: var(--band-peach);
+  --color-band-mint: var(--band-mint);
+  --color-band-lavender: var(--band-lavender);
+  --color-band-blush: var(--band-blush);
+  --color-band-sky: var(--band-sky);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-accent-contrast: var(--accent-contrast);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text);
+}
+
+/* Signature Ashion uppercase section heading with short 70px accent underline */
+.ashion-section-title {
+  position: relative;
+  display: inline-block;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-bottom: 8px;
+}
+
+.ashion-section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 70px;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+/* Signature Ashion underlined text CTA link */
+.ashion-link {
+  position: relative;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-bottom: 4px;
+}
+
+.ashion-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent);
+  transition: transform 200ms ease;
+}
+
+.ashion-link:hover::after {
+  transform: scaleX(0.88);
+}
+
+/* Signature Ashion active nav/filter underline */
+.ashion-tab {
+  position: relative;
+  padding-bottom: 5px;
+}
+
+.ashion-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transition: transform 180ms ease;
+}
+
+.ashion-tab[data-active='true']::after,
+.ashion-tab:hover::after {
+  transform: scaleX(1);
+}
+
+.theme-surface {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+@media (forced-colors: active) {
+  .swatch-chip {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
+}
+
+input[type='range'] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Signature Livewell spectrum gradient bar (thin accent line only) */
+.lw-spectrum-bar {
+  background: linear-gradient(
+    90deg,
+    #e31e24 0%,
+    #f7941d 18%,
+    #fff200 34%,
+    #00a651 52%,
+    #00aeef 70%,
+    #662d91 86%,
+    #ec008c 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Smooth Scroll-Reveal & Hero Choreography (triggers scrolling DOWN & UP)
+   GPU-composited opacity + transform + subtle blur-to-sharp settle.
+   -------------------------------------------------------------------------- */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes serviceProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes paintRoll {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 26px, 0);
+  }
+}
+
+@keyframes paintTrail {
+  0%, 100% {
+    transform: scaleY(0.45);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes brushSweep {
+  0%, 100% {
+    transform: translate3d(-38px, 0, 0) rotate(6deg);
+  }
+  45% {
+    transform: translate3d(38px, 0, 0) rotate(-6deg);
+  }
+  55% {
+    transform: translate3d(38px, 0, 0) rotate(6deg);
+  }
+}
+
+@keyframes brushStrokeDraw {
+  0% {
+    transform: scaleX(0.08);
+    opacity: 0.9;
+  }
+  45%, 55% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.08);
+    opacity: 0.9;
+  }
+}
+
+@keyframes dropFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+    opacity: 0.45;
+  }
+}
+
+.anim-paint-roll {
+  animation: paintRoll 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-paint-trail {
+  transform-origin: top center;
+  animation: paintTrail 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-brush-sweep {
+  transform-origin: 120px 64px;
+  animation: brushSweep 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-brush-stroke {
+  transform-origin: left center;
+  animation: brushStrokeDraw 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-drop-float {
+  animation: dropFloat 2.4s ease-in-out infinite;
+}
+
+.hero-enter {
+  animation: heroEnter 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 820ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 880ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 760ms cubic-bezier(0.16, 1, 0.3, 1);
+  filter: blur(5px);
+}
+
+.scroll-reveal[data-variant='up'] {
+  transform: translate3d(0, 58px, 0) scale(0.975);
+}
+
+.scroll-reveal[data-variant='left'] {
+  transform: translate3d(-56px, 16px, 0) scale(0.975);
+}
+
+.scroll-reveal[data-variant='right'] {
+  transform: translate3d(56px, 16px, 0) scale(0.975);
+}
+
+.scroll-reveal[data-variant='scale'] {
+  transform: translate3d(0, 38px, 0) scale(0.92);
+}
+
+.scroll-reveal[data-visible='true'] {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Smooth hover lift for interactive cards & tiles */
+.card-lift {
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms ease;
+}
+
+.card-lift:hover {
+  transform: translate3d(0, -5px, 0);
+  box-shadow: 0 18px 40px -16px rgba(30, 58, 95, 0.18);
+}
+
+.gif-blend {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .hero-enter,
+  .anim-paint-roll,
+  .anim-paint-trail,
+  .anim-brush-sweep,
+  .anim-brush-stroke,
+  .anim-drop-float {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .card-lift:hover {
+    transform: none !important;
+  }
+}

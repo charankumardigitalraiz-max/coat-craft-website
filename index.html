@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-accent="crimson">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e31e24" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CoatCraft Painting Service — Professional interior, exterior, texture, and commercial painting by trained in-house crews with a 7-year service warranty. Call +91 94946 13601."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CoatCraft Painting Service | Interior &amp; Exterior Painting" />
+    <meta
+      property="og:description"
+      content="Careful prep, full masking, crisp two-coat finishes, and spotless handover. Call +91 94946 13601 to book a free site visit."
+    />
+    <meta property="og:image" content="/images/hero-interior.jpg" />
+    <title>CoatCraft Painting Service | Interior &amp; Exterior Painting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cookie&family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        try {
+          const accent = localStorage.getItem('coatcraft-accent')
+          const mode = localStorage.getItem('coatcraft-mode')
+          if (accent) document.documentElement.dataset.accent = accent
+          if (mode === 'light' || mode === 'dark') {
+            document.documentElement.dataset.mode = mode
+          }
+        } catch {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
