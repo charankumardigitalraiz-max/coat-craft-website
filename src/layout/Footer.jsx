@@ -16,7 +16,7 @@ const QUICK_LINK_META = {
 export function Footer({ currentTheme }) {
   return (
     <footer className="bg-footer-bg text-white theme-surface">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
@@ -24,8 +24,8 @@ export function Footer({ currentTheme }) {
               <Logo inverted size="lg" />
             </a>
             <p className="text-sm text-white/75 leading-relaxed max-w-xs">
-              Professional interior, exterior, and architectural painting service —
-              careful prep, crisp cut-lines, and spotless handover.
+              Professional interior, exterior, and architectural painting service
+              across <strong className="text-white">Hyderabad &amp; Bengaluru</strong>.
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs text-white/85">
               <span
@@ -132,9 +132,14 @@ export function Footer({ currentTheme }) {
         </div>
 
         {/* Bottom Legal Row */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
-          <p>© {CURRENT_YEAR} CoatCraft Painting Service. All rights reserved.</p>
-          <p>Trained in-house crew · 7-year service warranty</p>
+        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+          <p>© 2027 CoatCraft Painting Service. All rights reserved.</p>
+          <p>
+            Designed by{' '}
+            <span className="font-semibold text-white/90">
+              DigitalRaiz Creative Solutions
+            </span>
+          </p>
         </div>
       </div>
     </footer>

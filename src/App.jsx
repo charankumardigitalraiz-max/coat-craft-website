@@ -79,7 +79,7 @@ export default function App() {
         <ProcessSection />
         <ReviewsSection />
         <PricingSection />
-        <ServiceAreasSection mode={mode} />
+        <ServiceAreasSection />
         <QuoteSection />
       </main>
 
